@@ -9,7 +9,7 @@ SHARE_DIR = ../share
 LEARN_DIR = ./learn
 
 SHARE_SOURCES = $(wildcard ./$(SHARE_DIR)/*.cpp)
-SOURCES = $(wildcard *.cpp) 
+SOURCES = $(wildcard *.cpp)
 LEARN_SOURCES = $(wildcard ./$(LEARN_DIR)/*.cpp)
 
 OBJDIR = ./obj
@@ -32,20 +32,20 @@ TARGET = ai.dll
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.cpp $(SRCDIR)/%.hpp
 	$(COMPILER) $< -c $(CFLAGS) $(WFLAGS) $(LIBS) -o $@
-	
+
 $(SHARE_OBJDIR)/%.o: $(SHARE_DIR)/%.cpp $(SHARE_DIR)/%.hpp
 	$(COMPILER) $< -c $(CFLAGS) $(WFLAGS) $(LIBS) -o $@
-	
+
 $(LEARN_OBJDIR)/%.o: $(LEARN_DIR)/%.cpp $(LEARN_DIR)/%.hpp
 	$(COMPILER) $< -c $(CFLAGS) $(WFLAGS) $(LIBS) -o $@
-	
+
 $(TARGET): $(OBJECTS) $(SHARE_OBJECTS) $(LEARN_OBJECTS)
 	$(COMPILER) -shared $(OBJECTS) $(SHARE_OBJECTS) $(LEARN_OBJECTS) $(CFLAGS) $(WFLAGS) $(LIBS) -o $@
 	cp $(TARGET) ../
-	
+
 test:
 	echo $(SHARE_OBJECTS)
-	
+
 test1:
 	echo $(SHARE_DEPENDS)
 
